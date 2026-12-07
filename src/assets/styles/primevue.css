@@ -30,6 +30,7 @@
 .p-inputtext,
 .p-password input,
 .p-select,
+.p-select-label,
 .p-textarea,
 .p-inputnumber input {
   @apply text-base;
@@ -37,4 +38,6 @@
   --p-form-field-padding-y: var(--hbk-field-padding-y);
   --p-form-field-border-radius: var(--hbk-field-radius);
   --p-inputtext-padding-y: var(--hbk-field-padding-y);
+  --p-select-padding-y: var(--hbk-field-padding-y);
+  --p-select-padding-x: var(--hbk-field-padding-x);
 }
