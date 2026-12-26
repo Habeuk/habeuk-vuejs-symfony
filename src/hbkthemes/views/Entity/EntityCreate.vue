@@ -4,7 +4,7 @@
         <Card class="mb-8">
             <template #title>Remplissez les champs ci-dessous</template>
             <template #content>
-                <div class="p-5 bg-gray-50 my-2">
+                <div class="p-5 bg-surface-50 my-2">
                     <CustomForm />
                 </div>
             </template>

@@ -13,15 +13,16 @@ const { rootAxiosMock } = vi.hoisted(() => ({
   rootAxiosMock: { get: vi.fn(), post: vi.fn(), postFile: vi.fn(), delete: vi.fn() },
 }));
 
-vi.mock('@/configs/rootAxios', () => ({ default: rootAxiosMock }));
+vi.mock('@/configs/rootAxiosBody', () => ({ default: rootAxiosMock }));
 
-const mountFilesUpload = () => {
+const mountFilesUpload = (uploadProfile: string | null = 'offer_photo') => {
   const field = makeField({
     name: 'documents',
     type: 'file_upload',
     label: 'Documents',
     placeholder: 'Déposez vos images',
     cardinality: 1,
+    upload_profile: uploadProfile,
   });
 
   return mount(FilesUpload, {
@@ -65,6 +66,7 @@ describe('FilesUpload — état des fichiers', () => {
     await flushPromises();
 
     expect(rootAxiosMock.postFile).toHaveBeenCalledOnce();
+    expect(rootAxiosMock.postFile.mock.calls[0]?.[0]).toBe('/api/file-uploader/upload/offer_photo');
     expect(wrapper.find('.lucide-check').exists()).toBe(true);
     expect(wrapper.find('.icon-status').attributes('title')).toBe('Uploadé');
     expect(wrapper.text()).toContain('photo.png');
@@ -104,5 +106,18 @@ describe('FilesUpload — état des fichiers', () => {
 
     expect(wrapper.find('.lucide-loader-circle').exists()).toBe(true);
     expect(wrapper.find('.icon-status').attributes('title')).toBe('En attente');
+  });
+});
+
+describe('FilesUpload — profil d’envoi', () => {
+  it('n’envoie rien et affiche une erreur quand le champ n’a pas de profil', async () => {
+    const wrapper = mountFilesUpload(null);
+    await flushPromises();
+
+    selectFile(wrapper);
+    await flushPromises();
+
+    expect(rootAxiosMock.postFile).not.toHaveBeenCalled();
+    expect(wrapper.text()).toContain('Aucun profil d’envoi'.replace('’', "'"));
   });
 });

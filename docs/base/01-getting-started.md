@@ -37,7 +37,11 @@ npx playwright install   # optionnel, pour test:e2e
 
 ## Bootstrap de l'application
 
-`index.html` charge `src/main.js`, qui assemble l'application :
+`index.html` charge `src/main.ts`, **seul** fichier de démarrage. Ne pas recréer de `main.js` : il serait
+chargé à la place, et l'utilisateur serait déconnecté à chaque actualisation de la page.
+
+`main.ts` appelle d'abord `initSession()`, qui redemande un jeton d'accès (gardé en mémoire, donc perdu à
+l'actualisation), puis assemble l'application :
 
 ```js
 app.use(createPinia());

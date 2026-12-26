@@ -47,7 +47,7 @@
         <Card class="action-card" @click="contactSupport">
           <template #content>
             <div class="action-content">
-              <div class="action-icon bg-blue-100 text-blue-600">
+              <div class="action-icon bg-accent-100 text-accent-700">
                 <Headphones class="w-6 h-6" />
               </div>
               <h3 class="action-title">Support</h3>
@@ -60,7 +60,7 @@
         <Card class="action-card" @click="$router.push('/')">
           <template #content>
             <div class="action-content">
-              <div class="action-icon bg-green-100 text-green-600">
+              <div class="action-icon bg-info-100 text-info-700">
                 <BookOpen class="w-6 h-6" />
               </div>
               <h3 class="action-title">Documentation</h3>
@@ -73,7 +73,7 @@
       <!-- Liens rapides -->
       <div class="quick-links">
         <Divider align="center" class="w-full">
-          <span class="text-gray-400">Liens rapides</span>
+          <span class="text-surface-400">Liens rapides</span>
         </Divider>
 
         <div class="links-container">
@@ -129,7 +129,7 @@ const contactSupport = () => {
 
 .shape {
   position: absolute;
-  background: linear-gradient(135deg, var(--primary-100), var(--primary-300));
+  background: linear-gradient(135deg, var(--color-primary-100), var(--color-primary-300));
   border-radius: 50%;
   opacity: 0.2;
   animation: float 20s infinite ease-in-out;
@@ -148,7 +148,7 @@ const contactSupport = () => {
   height: 300px;
   bottom: 10%;
   right: 5%;
-  background: linear-gradient(135deg, var(--blue-100), var(--blue-300));
+  background: linear-gradient(135deg, var(--color-accent-100), var(--color-accent-300));
   animation-delay: -5s;
 }
 
@@ -157,7 +157,7 @@ const contactSupport = () => {
   height: 150px;
   top: 20%;
   right: 15%;
-  background: linear-gradient(135deg, var(--green-100), var(--green-300));
+  background: linear-gradient(135deg, var(--color-primary-200), var(--color-primary-400));
   animation-delay: -2s;
 }
 
@@ -166,7 +166,7 @@ const contactSupport = () => {
   height: 250px;
   bottom: 20%;
   left: 10%;
-  background: linear-gradient(135deg, var(--yellow-100), var(--yellow-300));
+  background: linear-gradient(135deg, var(--color-accent-200), var(--color-accent-400));
   animation-delay: -7s;
 }
 
@@ -175,7 +175,7 @@ const contactSupport = () => {
   height: 180px;
   top: 40%;
   left: 20%;
-  background: linear-gradient(135deg, var(--purple-100), var(--purple-300));
+  background: linear-gradient(135deg, var(--color-primary-50), var(--color-primary-200));
   animation-delay: -3s;
 }
 
@@ -184,7 +184,7 @@ const contactSupport = () => {
   height: 220px;
   bottom: 30%;
   right: 15%;
-  background: linear-gradient(135deg, var(--pink-100), var(--pink-300));
+  background: linear-gradient(135deg, var(--color-accent-50), var(--color-accent-200));
   animation-delay: -9s;
 }
 
@@ -246,7 +246,7 @@ const contactSupport = () => {
 
 .digit:nth-child(1) {
   animation-delay: 0s;
-  color: var(--primary-600);
+  color: var(--color-primary-600);
 }
 
 .digit:nth-child(2) {
@@ -256,12 +256,12 @@ const contactSupport = () => {
 
 .digit:nth-child(3) {
   animation-delay: 0.6s;
-  color: var(--primary-600);
+  color: var(--color-primary-600);
 }
 
 .zero {
   position: relative;
-  color: var(--primary-500);
+  color: var(--color-primary-500);
 }
 
 .glitch {
@@ -310,14 +310,14 @@ const contactSupport = () => {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--primary-600), var(--blue-600));
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-accent-600));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .error-description {
-  color: var(--gray-600);
+  color: var(--color-surface-600);
   font-size: 1.1rem;
   margin-bottom: 3rem;
   line-height: 1.6;
@@ -339,8 +339,8 @@ const contactSupport = () => {
 
 .action-card:hover {
   transform: translateY(-5px);
-  border-color: var(--primary-200);
-  box-shadow: 0 10px 30px -10px var(--primary-300);
+  border-color: var(--color-primary-200);
+  box-shadow: 0 10px 30px -10px var(--color-primary-300);
 }
 
 .action-content {
@@ -365,12 +365,12 @@ const contactSupport = () => {
 
 .action-title {
   font-weight: 600;
-  color: var(--gray-800);
+  color: var(--color-surface-800);
   margin-bottom: 0.5rem;
 }
 
 .action-description {
-  color: var(--gray-500);
+  color: var(--color-surface-500);
   font-size: 0.9rem;
 }
 
@@ -386,11 +386,11 @@ const contactSupport = () => {
 .quick-link {
   cursor: pointer;
   transition: all 0.2s ease;
-  background: var(--gray-100);
+  background: var(--color-surface-100);
 }
 
 .quick-link:hover {
-  background: var(--primary-100);
+  background: var(--color-primary-100);
   transform: scale(1.05);
 }
 
@@ -448,16 +448,16 @@ const contactSupport = () => {
   }
 
   .quick-link {
-    background: var(--gray-800);
-    color: var(--gray-200);
+    background: var(--color-surface-800);
+    color: var(--color-surface-100);
   }
 
   .action-description {
-    color: var(--gray-400);
+    color: var(--color-surface-400);
   }
 
   .action-title {
-    color: var(--gray-200);
+    color: var(--color-surface-100);
   }
 }
 </style>

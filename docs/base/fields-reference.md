@@ -259,14 +259,15 @@ Rendu : `EntitiesSelect.vue` (ajout/suppression/réordonnancement, création à 
   "label": "Documents",
   "type": "file_upload",
   "placeholder": "Déposez vos images",
+  "upload_profile": "image",
   "cardinality": -1
 }
 ```
 
 Rendu : `FilesUpload.vue` (PrimeVue `FileUpload`).
 `cardinality` pilote le mode : `1` = fichier unique, `> 1` = limité, `-1` = illimité.
-La valeur transmise au formulaire est `{ id: <fid> }`.
-⚠️ Écart connu : le mode multi-fichiers lève une `TypeError` (voir [07-known-quirks.md](07-known-quirks.md#4-filesupload--selectedvaluevalueisarray)).
+La valeur transmise est `{ id: <fid> }` (fichier unique) ou `[{ id }, …]` (plusieurs fichiers).
+`upload_profile` est obligatoire : il choisit la route `/api/file-uploader/upload/{profil}`.
 
 ---
 

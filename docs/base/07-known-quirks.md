@@ -7,10 +7,10 @@ Légende : **P1** = à corriger avant de dériver un projet, **P2** = important,
 
 | # | Sujet | Priorité | Impact |
 | --- | --- | --- | --- |
-| 1 | Redirection vers `/dashboard` inexistante | **P1** | Après connexion → page 404 |
+| 1 | Redirection vers `/dashboard` inexistante | Corrigé (26/12/2026) | — |
 | 2 | `form_json` sans rendu | **P1** | Champ invisible et non validé |
 | 3 | Incohérence `order` / `operator` sur les listes | **P1** | Tri par défaut potentiellement ignoré |
-| 4 | `FilesUpload` — `selectedValue.value.isArray()` | **P1** | `TypeError` en mode multi-fichiers |
+| 4 | `FilesUpload` en mode multi-fichiers | Corrigé (26/12/2026) | — |
 | 5 | Types sans validation côté client | P2 | Données acceptées sans contrôle |
 | 6 | `clearCache(nom)` sans effet | P2 | Cache non invalidé |
 | 7 | URL du backend dupliquée | P2 | Incohérence dev/prod |
@@ -25,18 +25,7 @@ Légende : **P1** = à corriger avant de dériver un projet, **P2** = important,
 
 ## 1. Redirection vers `/dashboard` inexistante
 
-**Symptôme** : après connexion (ou en accédant à `/`), on arrive sur la page 404.
-
-**Cause** : aucune route `/dashboard` n'existe ; la route de tableau de bord est `/app/dashboard`
-(`src/configs/routes.ts`). Or plusieurs endroits redirigent en dur vers `/dashboard` :
-
-- `src/router/router.ts` (redirection de `/` et garde après connexion) ;
-- `src/hbkthemes/views/LoadingView.vue` ;
-- `src/hbkthemes/views/auth/cover/FormLogin.vue` ;
-- `src/hbkthemes/views/auth/basic/LoginView.vue`.
-
-**Correctif** : centraliser la destination dans une constante (ex. `appConfig.homePath = '/app/dashboard'`)
-et l'utiliser partout. Ajouter un test de garde ou un test E2E « login → dashboard ».
+**Corrigé** : toutes les redirections utilisent `/app/dashboard`, `/app/login` et `/app/register`.
 
 ## 2. `form_json` sans rendu
 
@@ -62,16 +51,10 @@ la fixture et les tests. À défaut, prévoir un avertissement explicite pour le
 **Correctif** : trancher le format attendu par l'API (probablement `order`), aligner `collectionsStore`,
 et figer le contrat par un test.
 
-## 4. `FilesUpload` — `selectedValue.value.isArray()`
+## 4. `FilesUpload` en mode multi-fichiers
 
-**Symptôme** : en mode multi-fichiers (cardinalité `> 1` ou `-1`), la sélection d'un fichier lève
-`TypeError: selectedValue.value.isArray is not a function`.
-
-**Cause** : `src/hbkthemes/views/Entity/fields/FilesUpload.vue` appelle une méthode inexistante ;
-il faut `Array.isArray(selectedValue.value)`.
-
-**Correctif** : corriger la ligne, puis ajouter le test multi-fichiers (la spec actuelle ne couvre que
-le mode mono-fichier, volontairement).
+**Corrigé** : le champ transmet `[{ id }, …]`. Chaque champ doit avoir un profil d'envoi (`upload_profile`),
+sinon il affiche « Aucun profil d'envoi n'est défini pour ce champ ».
 
 ## 5. Types sans validation côté client
 
@@ -116,7 +99,7 @@ ne sont référencés par aucune route. À supprimer lors de la création d'un p
   le champ correspondant s'affiche. Ces types n'étant pas émis par le mapper backend, les dépendances
   `tinymce` / `ckeditor5` ne servent aujourd'hui à rien : les retirer allégerait la base.
 - `[INEFFECTIVE_DYNAMIC_IMPORT]` : `src/router/router.ts` est importé dynamiquement par
-  `src/configs/routes.ts` **et** statiquement par `LoadingView.vue`/`main.js` → le découpage ne sert à rien.
+  `src/configs/routes.ts` **et** statiquement par `LoadingView.vue`/`main.ts` → le découpage ne sert à rien.
 
 ## 11. Types front non émis par le backend
 

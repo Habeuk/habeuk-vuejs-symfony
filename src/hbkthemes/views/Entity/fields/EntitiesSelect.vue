@@ -112,7 +112,7 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import type { EntityFormFieldInterface, BaseEntity } from '@/types';
+import type { EntityFormFieldInterface, BaseEntity, SearchResultItem } from '@/types';
 import { ref, onMounted, computed, watch } from 'vue';
 import Message from 'primevue/message';
 import EntityForm from '@/hbkthemes/views/Entity/EntityForm.vue';
@@ -153,7 +153,7 @@ const { deleteEntity, loading } = useEntity();
 const selectedValues = computed(() => {
   const items = selectedValueId.value
     .map((item) => selectedMap.value.get(item.id)) // récupère l'entité depuis la Map
-    .filter((entity): entity is BaseEntity | Record<string, any> => entity !== undefined);
+    .filter((entity): entity is SearchResultItem => entity !== undefined);
   return entityStore.buildOptions(items, props.field);
 });
 /**

@@ -97,13 +97,13 @@ onMounted(async () => {
     setTimeout(() => {
       entityDefinitionStore.initializeAllRoutes = true;
       const redirectPath = route.query.redirect as string;
-      router.replace(redirectPath || '/dashboard');
+      router.replace(redirectPath || '/app/dashboard');
     }, 500);
   } catch (error) {
     console.error('Erreur de chargement: ', error);
     currentMessage.value = 'Erreur de chargement. Redirection...';
     setTimeout(() => {
-      router.replace('/dashboard');
+      router.replace('/app/dashboard');
     }, 200);
   }
 });

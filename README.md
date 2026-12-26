@@ -68,7 +68,7 @@ Un backend Symfony doit être accessible (voir le proxy de `vite.config.js`), si
 
 ```text
 src/
-  main.js                # createApp + Pinia + router + PrimeVue (theme) + Toast/Confirmation
+  main.ts                # initSession (session restaurée), puis createApp + Pinia + router + PrimeVue (theme) + Toast/Confirmation
   assets/                # CSS global (theme, base, components, primevue) + fonts Manrope
   configs/               # appConfig, rootAxios (HTTP), routes (sidebar), icons (lucide/mapping)
   hbkthemes/

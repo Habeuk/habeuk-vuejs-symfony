@@ -15,7 +15,7 @@ const { rootAxiosMock, toastAdd } = vi.hoisted(() => ({
   toastAdd: vi.fn(),
 }));
 
-vi.mock('@/configs/rootAxios', () => ({ default: rootAxiosMock }));
+vi.mock('@/configs/rootAxiosBody', () => ({ default: rootAxiosMock }));
 vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastAdd }) }));
 
 const Empty = defineComponent({ render: () => null });

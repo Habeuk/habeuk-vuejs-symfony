@@ -26,7 +26,7 @@ npm run test:e2e         # Playwright (nécessite le dev server et un backend)
 
 `vitest.setup.js` (racine du paquet) :
 
-1. installe les plugins équivalents à `main.js` : `PrimeVue`, `ToastService`, `ConfirmationService`
+1. installe les plugins équivalents à `main.ts` : `PrimeVue`, `ToastService`, `ConfirmationService`
    (`useToast()` et `useConfirm()` en dépendent) ;
 2. recrée un **Pinia neuf avant chaque test** (`setActivePinia(createPinia())`) : les stores de
    formulaire sont indexés par clé, une fuite rendrait les tests dépendants de leur ordre ;
@@ -51,11 +51,12 @@ Pas de dossier `__tests__` à côté des sources. Les données partagées vont d
 
 | Spec | Tests | Sujet |
 | --- | --- | --- |
+| `main.spec.ts` | 2 | Démarrage : `main.ts` seul, session restaurée avant le montage |
 | `hbkthemes/Form/Form.spec.ts` | 38 | Rendu par type de champ, props, erreurs serveur, soumission, espacement |
 | `hbkthemes/Form/formFieldTypes.spec.ts` | 3 | Contrat : le catalogue de fixtures couvre exactement les types du template |
 | `hbkthemes/views/Entity/validationForm.spec.ts` | 27 (+1 todo) | Conversion Symfony → zod |
 | `hbkthemes/views/Entity/useEntity.spec.ts` | 17 | Chargement, création/édition, submit, suppression, navigation |
-| `hbkthemes/views/Entity/fields/FilesUpload.spec.ts` | 5 | États d'un fichier (attente, uploadé, erreur) |
+| `hbkthemes/views/Entity/fields/FilesUpload.spec.ts` | 6 | États d'un fichier (attente, uploadé, erreur), profil d'envoi |
 | `hbkthemes/views/collections/useCollection.spec.ts` | 11 | Orchestration des listes |
 | `stores/modules/formDataStore.spec.ts` | 13 | État des formulaires, isolation par clé, `model()` |
 | `stores/modules/collectionsStore.spec.ts` | 10 | URL, tri par défaut, cache |
@@ -78,7 +79,7 @@ Total de référence : **158 tests + 1 todo**, 11 fichiers, ~5 s.
 
 ```ts
 const { rootAxiosMock } = vi.hoisted(() => ({ rootAxiosMock: { get: vi.fn(), post: vi.fn() } }));
-vi.mock('@/configs/rootAxios', () => ({ default: rootAxiosMock }));
+vi.mock('@/configs/rootAxiosBody', () => ({ default: rootAxiosMock }));
 ```
 
 `vi.hoisted` est nécessaire car `vi.mock` est remonté au-dessus des imports.

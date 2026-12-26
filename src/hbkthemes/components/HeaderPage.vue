@@ -8,8 +8,8 @@
     </h2>
     <div class="flex justify-between items-start">
       <div v-if="perfomDescription || subtitle">
-        <div class="text-gray-500">{{ perfomDescription }}</div>
-        <p class="text-sm text-gray-500 mt-2">{{ subtitle }}</p>
+        <div class="text-surface-500">{{ perfomDescription }}</div>
+        <p class="text-sm text-surface-500 mt-2">{{ subtitle }}</p>
       </div>
       <div><slot name="actions" /></div>
     </div>

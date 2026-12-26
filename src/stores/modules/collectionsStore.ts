@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import type { CollectionsState, collection } from '@/types';
 import rootAxios from '@/configs/rootAxiosBody';
 import appConfig from '@/configs/appConfig';
+import type { ApiSuccess } from 'basic_axios/src/ts/interfaces/api';
 export const useCollectionsStore = defineStore('collections', () => {
   const collections = ref<CollectionsState>({});
   /**
@@ -37,10 +38,10 @@ export const useCollectionsStore = defineStore('collections', () => {
         params.append('sorts', JSON.stringify([{ fieldname: 'id', operator: 'desc' }]));
       }
 
-      const response = await rootAxios.get(`/api/entity-collection/${entityName}/${page}/${number}`, {
+      const response: ApiSuccess<collection> = await rootAxios.get(`/api/entity-collection/${entityName}/${page}/${number}`, {
         params,
       });
-      const result: collection = response.data;
+      const result = response.data;
       collections.value[key] = result;
       return result;
     } catch (error) {

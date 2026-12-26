@@ -55,9 +55,7 @@ Elle est destinée à être copiée telle quelle dans chaque nouveau projet dér
 
 6. **Titre du document** : `index.html` (`<title>`).
 
-7. **Vérifier la route d'accueil** : après connexion, l'application redirige vers `/dashboard`,
-   qui n'existe pas dans le routeur (la liste dynamique déclare `/app/dashboard`).
-   Voir [07-known-quirks.md](07-known-quirks.md#1-redirection-vers-dashboard-inexistante).
+7. **Vérifier la route d'accueil** : après connexion, l'application redirige vers `/app/dashboard`.
 
 8. **Nettoyer les reliquats du starter Vue** (`src/components/*`, `src/views/*`) avant la première
    livraison — ils ne sont référencés par aucune route.

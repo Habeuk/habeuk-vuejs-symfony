@@ -4,7 +4,7 @@
 
 ```text
 src/
-├── main.js                     # bootstrap : Pinia, router, PrimeVue (thème), Toast/Confirmation
+├── main.ts                     # bootstrap : initSession (session restaurée), Pinia, router, PrimeVue (thème), Toast/Confirmation
 ├── App.vue                     # racine (layout applicatif)
 ├── assets/
 │   ├── main.css                # point d'entrée CSS : Tailwind, @source, imports des styles
@@ -53,13 +53,13 @@ src/
 ### 1. Démarrage et authentification
 
 ```text
-main.js → router.beforeEach
-  ├─ authStore.checkUserIsAuthenticated()  (GET /api/user/me si un token existe)
-  ├─ non authentifié + route protégée → /login?redirect=<chemin>
-  ├─ authentifié mais menus non chargés → /loading-app
+main.ts → initSession()  (POST /api/token/refresh : la session survit à l'actualisation)
+  └─ montage → router.beforeEach
+  ├─ non authentifié + route protégée → /app/login?redirect=<chemin>
+  ├─ authentifié mais menus non chargés → /app/loading-app
   │     └─ entityDefinitionStore.getMenus() → GET /api/form/available
   │        → Sidebar.dynamicRoutes → addDynamicRoutes(router) → retour à la route demandée
-  └─ /login ou /register alors qu'on est déjà authentifié → redirection
+  └─ /app/login ou /app/register alors qu'on est déjà authentifié → redirection
 ```
 
 - Les **routes** de la sidebar viennent de `configs/routes.ts` (`getRoutes`) ; les entités sont
@@ -114,10 +114,10 @@ tester seuls avec `setActivePinia(createPinia())` (voir [06-testing.md](06-testi
 | Route | Accès | Composant |
 | --- | --- | --- |
 | `/` | — | Redirection (voir écarts connus) |
-| `/login` | public | `auth/cover/LoginView.vue` |
-| `/register` | public | `auth/cover/RegisterView.vue` |
+| `/app/login` | public | `auth/cover/LoginView.vue` |
+| `/app/register` | public | `auth/cover/RegisterView.vue` |
 | `/verification` | public | `VerificationView.vue` |
-| `/loading-app` | authentifié | `LoadingView.vue` (initialisation des menus) |
+| `/app/loading-app` | authentifié | `LoadingView.vue` (initialisation des menus) |
 | `/` (`app-layout`) + enfants | authentifié | `AppLayout.vue` + routes construites depuis `Sidebar.getRoutes()` |
 | `/:pathMatch(.*)*` | authentifié | `NotFound/NotFoundViewAnimate.vue` |
 

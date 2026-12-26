@@ -20,7 +20,7 @@ function handleExploreDemo() {
   emit('open-dashboard');
 }
 const switchToRegister = () => {
-  router.push('/register');
+  router.push('/app/register');
 };
 </script>
 

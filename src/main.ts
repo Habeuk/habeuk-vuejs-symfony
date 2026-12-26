@@ -48,7 +48,7 @@ const bootstrap = async () => {
     const authStore = useAuthStore();
     authStore.reset();
     const currentPath = router.currentRoute.value.fullPath;
-    router.push({ path: '/login', query: { redirect: currentPath } });
+    router.push({ path: '/app/login', query: { redirect: currentPath } });
   });
 
   // 5. Monter

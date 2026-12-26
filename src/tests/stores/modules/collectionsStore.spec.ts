@@ -10,7 +10,7 @@ const { rootAxiosMock } = vi.hoisted(() => ({
   rootAxiosMock: { get: vi.fn(), post: vi.fn(), delete: vi.fn() },
 }));
 
-vi.mock('@/configs/rootAxios', () => ({ default: rootAxiosMock }));
+vi.mock('@/configs/rootAxiosBody', () => ({ default: rootAxiosMock }));
 
 /** Réponse API de référence (page 1, 30 éléments). */
 const loadedCollection = {

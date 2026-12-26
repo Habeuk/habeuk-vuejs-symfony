@@ -130,7 +130,7 @@ Les **valeurs venues du backend** (ex. `"pi pi-folder"`) sont traduites par
 
 ## Dark mode
 
-Activé par la classe `.app-dark` (voir `darkModeSelector` dans `main.js`). Utiliser les variantes
+Activé par la classe `.app-dark` (voir `darkModeSelector` dans `main.ts`). Utiliser les variantes
 `dark:` des tokens (`dark:bg-surface-900`, `dark:text-surface-0`), jamais des couleurs fixes.
 
 ## Règles de style (à respecter dans toute la base)

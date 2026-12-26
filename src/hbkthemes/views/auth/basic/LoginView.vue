@@ -99,7 +99,7 @@
                 <div class="text-center mt-8">
                   <p class="text-gray-500">
                     Pas encore de compte ?
-                    <router-link to="/register" class="text-primary-600 font-semibold hover:underline pl-2">Créer un compte</router-link>
+                    <router-link to="/app/register" class="text-primary-600 font-semibold hover:underline pl-2">Créer un compte</router-link>
                   </p>
                 </div>
               </div>
@@ -169,7 +169,7 @@ const handleLogin = async () => {
         if (redirectPath) {
           router.push(redirectPath);
         } else {
-          router.push('/dashboard');
+          router.push('/app/dashboard');
         }
       }, 1000);
     })

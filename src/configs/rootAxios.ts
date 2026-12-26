@@ -109,7 +109,7 @@ const isDefinitiveFailure = (e: unknown): boolean => {
 };
 
 const doRefresh = async (): Promise<string> => {
-  const { data } = await requestAxios.postBare('/api/token/refresh');
+  const { data } = await requestAxios.postBare<{ token?: string; user?: unknown }>('/api/token/refresh');
 
   const newAccess: string | undefined = data?.token;
   if (!newAccess) throw new Error('No access token received from refresh');

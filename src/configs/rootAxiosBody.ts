@@ -11,6 +11,8 @@ type RefreshResponse = {
   token: string;
   refresh_token?: string;
   user?: userEntity;
+  expires_in?: number;
+  refresh_token_expiration?: number;
 };
 
 let sessionExpiredHandler: SessionExpiredHandler | null = null;

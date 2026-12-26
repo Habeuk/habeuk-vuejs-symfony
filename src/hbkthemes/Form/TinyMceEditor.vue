@@ -195,7 +195,8 @@ onMounted(async () => {
         onAction: openHtmlCodeDialog,
       });
       registerQuickUploader(editor, {
-        uploadUrl: '/api/file/upload',
+        // Profil editor_file, à déclarer côté serveur (config/packages/file_uploader.yaml).
+        uploadUrl: '/api/file-uploader/upload/editor_file',
         baseUrl: '',
         acceptedFiles: 'image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.zip',
       });

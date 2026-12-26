@@ -1,72 +1,72 @@
 <!-- frontend/src/components/AppHeader.vue -->
 <template>
-  <header class="app-header absolute top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+  <header class="app-header absolute top-0 left-0 right-0 z-50 bg-white border-b border-surface-200 shadow-sm">
     <div class="px-2 sm:px-4 lg:px-8">
       <div class="flex items-center justify-between h-16 w-full">
         <!-- Logo et menu burger (mobile) -->
         <div class="flex items-center gap-4 grow-0 truncate">
           <!-- Bouton menu mobile -->
-          <button @click="toggleSidebar" class="p-2 hover:text-primary-600 hover:bg-gray-100 hidden lg:block cursor-pointer">
-            <Menu class="w-6 h-6 text-gray-600 fond-light" />
+          <button @click="toggleSidebar" class="p-2 hover:text-primary-600 hover:bg-surface-100 hidden lg:block cursor-pointer">
+            <Menu class="w-6 h-6 text-surface-600 fond-light" />
           </button>
-          <button @click="toggleSidebarMobile" class="p-2 flex items-center hover:text-primary-600 hover:bg-gray-100 lg:hidden">
-            <Menu class="w-5 h-5 text-gray-900" />
+          <button @click="toggleSidebarMobile" class="p-2 flex items-center hover:text-primary-600 hover:bg-surface-100 lg:hidden">
+            <Menu class="w-5 h-5 text-surface-900" />
           </button>
         </div>
         <!-- Actions droite -->
         <div class="flex items-center gap-2 sm:gap-4">
           <!-- Recherche (desktop) -->
           <div class="hidden lg:block relative">
-            <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-surface-400" />
 
             <input
               type="text"
               placeholder="Rechercher..."
               v-model="searchQuery"
               @keyup.enter="handleSearch"
-              class="pl-9 pr-4 py-2 w-64 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent" />
+              class="pl-9 pr-4 py-2 w-64 rounded-lg border border-surface-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent" />
           </div>
 
           <!-- Bouton recherche mobile -->
-          <button class="md:hidden p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-gray-100">
+          <button class="md:hidden p-2 rounded-md text-surface-600 hover:text-primary-600 hover:bg-surface-100">
             <Search class="w-5 h-5" />
           </button>
 
           <!-- Notifications -->
-          <button @click="toggleNotifications" class="relative p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-gray-100 hidden">
+          <button @click="toggleNotifications" class="relative p-2 rounded-md text-surface-600 hover:text-primary-600 hover:bg-surface-100 hidden">
             <Bell class="w-5 h-5" />
             <span
               v-if="notificationsCount > 0"
-              class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-xs flex items-center justify-center rounded-full">
+              class="absolute top-1 right-1 w-4 h-4 bg-danger-500 text-white text-xs flex items-center justify-center rounded-full">
               {{ notificationsCount }}
             </span>
           </button>
           <!-- Bouton mode sombre -->
-          <button @click="toggleDarkMode" class="p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-gray-100 hidden">
+          <button @click="toggleDarkMode" class="p-2 rounded-md text-surface-600 hover:text-primary-600 hover:bg-surface-100 hidden">
             <Sun v-if="isDarkMode" class="w-5 h-5" />
             <Moon v-else class="w-5 h-5" />
           </button>
           <!-- Profil utilisateur -->
           <div v-if="currentUser" class="relative" ref="userMenuRef">
-            <button @click="toggleUserMenu" class="flex items-center gap-2 p-1 rounded-lg hover:bg-gray-100 transition-colors">
+            <button @click="toggleUserMenu" class="flex items-center gap-2 p-1 rounded-lg hover:bg-surface-100 transition-colors">
               <div class="w-8 h-8 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-semibold">
                 {{ userInitials }}
               </div>
-              <span class="hidden sm:block font-medium text-gray-700">{{ currentUser.title }}</span>
-              <ChevronDown class="w-4 h-4 text-gray-500 hidden sm:block" />
+              <span class="hidden sm:block font-medium text-surface-700">{{ currentUser.title }}</span>
+              <ChevronDown class="w-4 h-4 text-surface-500 hidden sm:block" />
             </button>
             <!-- Menu utilisateur dropdown -->
-            <div v-if="showUserMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-              <router-link to="#" class="block px-4 py-2 cursor-not-allowed text-gray-300 hover:bg-gray-100" @click="closeUserMenu">
+            <div v-if="showUserMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-surface-200 py-1 z-50">
+              <router-link to="#" class="block px-4 py-2 cursor-not-allowed text-surface-300 hover:bg-surface-100" @click="closeUserMenu">
                 <User class="w-4 h-4 mr-2" />
                 Mon profil
               </router-link>
-              <router-link to="#" class="block px-4 py-2 text-gray-300 cursor-not-allowed hover:bg-gray-100" @click="closeUserMenu">
+              <router-link to="#" class="block px-4 py-2 text-surface-300 cursor-not-allowed hover:bg-surface-100" @click="closeUserMenu">
                 <Settings class="w-4 h-4 mr-2" />
                 Paramètres
               </router-link>
-              <hr class="my-1 border-gray-200" />
-              <button @click="logout" class="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 cursor-pointer">
+              <hr class="my-1 border-surface-200" />
+              <button @click="logout" class="w-full text-left px-4 py-2 text-danger-600 hover:bg-surface-100 cursor-pointer">
                 <LogOut class="w-4 h-4 mr-2" />
                 Déconnexion
               </button>
@@ -78,7 +78,7 @@
     <!-- Menu mobile (overlay) -->
     <div v-if="showMobileMenu" class="lg:hidden fixed inset-0 z-40 bg-black bg-opacity-50" @click="closeMobileMenu">
       <div class="fixed left-0 top-0 bottom-0 w-64 bg-white shadow-xl" @click.stop>
-        <div class="p-4 border-b border-gray-200">
+        <div class="p-4 border-b border-surface-200">
           <div class="flex items-center justify-between">
             <span class="font-bold text-lg text-primary-600">Menu</span>
             <button @click="closeMobileMenu" class="p-1">
@@ -93,17 +93,17 @@
     <div
       v-if="showNotifications"
       ref="notificationsRef"
-      class="absolute right-20 top-16 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
-      <div class="p-4 border-b border-gray-200">
-        <h3 class="font-semibold text-gray-900">Notifications</h3>
+      class="absolute right-20 top-16 w-80 bg-white rounded-lg shadow-lg border border-surface-200 z-50">
+      <div class="p-4 border-b border-surface-200">
+        <h3 class="font-semibold text-surface-900">Notifications</h3>
       </div>
       <div class="max-h-96 overflow-y-auto">
-        <div v-for="notif in notifications" :key="notif.id" class="p-4 hover:bg-gray-50 border-b border-gray-100">
-          <p class="text-gray-800">{{ notif.message }}</p>
-          <p class="text-xs text-gray-500 mt-1">{{ notif.time }}</p>
+        <div v-for="notif in notifications" :key="notif.id" class="p-4 hover:bg-surface-50 border-b border-surface-100">
+          <p class="text-surface-800">{{ notif.message }}</p>
+          <p class="text-xs text-surface-500 mt-1">{{ notif.time }}</p>
         </div>
       </div>
-      <div class="p-3 text-center border-t border-gray-200">
+      <div class="p-3 text-center border-t border-surface-200">
         <button class="text-primary-600 hover:text-primary-700">Voir toutes les notifications</button>
       </div>
     </div>

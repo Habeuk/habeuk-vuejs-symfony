@@ -11,15 +11,13 @@ Vite en développement.
 | `POST` | `/api/login_check` | `{ email, password, rememberMe }` | `{ token, user }` |
 | `GET` | `/api/user/me` | — | `{ user }` |
 | `POST` | `/api/user/register` | données de l'entité `UserAnonymousUser` | entité créée |
-| `POST` | `/auth/refresh` | `{ refresh_token }` | `{ access_token \| token, refresh_token? }` |
+| `POST` | `/api/token/refresh` | `{ refresh_token }` | `{ token, refresh_token?, user? }` |
 
-- Le **token d'accès** est gardé en mémoire (`tokenService`, `rootAxios`) et injecté dans les requêtes
-  par `basic_axios` ; le **refresh token** est stocké en `localStorage`.
-- Deux mécanismes coexistent pour les 401 :
-  - `rootAxios` (module) : `installAuthRefresh` rafraîchit le token et notifie « session expirée » ;
-  - `authStore` (module) : un intercepteur redirige vers `/login?redirect=…` si le backend répond
-    `code: 401` avec `JWT Token not found` / `Expired JWT Token`.
-  Toute évolution de l'authentification doit traiter les deux.
+- Le **token d'accès** est gardé en mémoire (`rootAxiosBody`) et injecté par `basic_axios` ; le
+  **refresh token** est stocké en `localStorage`. `initSession()` (`main.ts`) restaure la session au démarrage.
+- Sur un 401, `installAuthRefresh` renouvelle le token. Si le serveur refuse, la session est effacée et
+  `main.ts` renvoie vers `/app/login?redirect=…`.
+- `rootAxios.ts` est la variante « cookie HttpOnly », non utilisée. Ne pas importer les deux.
 
 ## Formulaires et définitions
 
@@ -95,7 +93,7 @@ Points d'attention :
 | --- | --- | --- |
 | `GET` | `/api/settings/crud/load-company-config/{configKey}` | configuration d'affichage d'une entité |
 | `POST` | `/api/settings/crud/save-company-config/` | enregistrement de cette configuration |
-| `POST` | `/api/file/upload` | envoi d'un fichier (multipart, progression disponible) |
+| `POST` | `/api/file-uploader/upload/{profil}` | envoi d'un fichier (multipart, progression) ; profil déclaré dans `config/packages/file_uploader.yaml`, route importée dans `config/routes/file_uploader.php` |
 | `DELETE` | `/api/file/delete/{fid}` | suppression d'un fichier |
 | `GET` | `/api/file/load/{id}` | `{ name, size, url_default, fid }` d'un fichier existant |
 | `POST` | `/api/image/upload` | envoi d'image (éditeurs de contenu) |

@@ -32,7 +32,7 @@ export default defineComponent({
       if (status === 'success') {
         router.push('/');
       } else if (status === 'error') {
-        router.push('/login');
+        router.push('/app/login');
       } else {
         // Optionnel: Gérer un statut inconnu ou absent
         console.warn('Statut de vérification inconnu ou absent.');

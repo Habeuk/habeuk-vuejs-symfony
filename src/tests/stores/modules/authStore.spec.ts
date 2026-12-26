@@ -16,7 +16,7 @@ const user = {
  * - reset (utilisé par onSessionExpired)
  *
  * NOTE : la restauration de session (au démarrage) n'est PLUS testée ici,
- * car elle est assurée par `initSession()` dans rootAxios.ts et par le
+ * car elle est assurée par `initSession()` dans rootAxiosBody.ts et par le
  * `beforeEach` du router. Ces deux modules ont leurs propres tests.
  */
 const { rootAxiosMock, accessTokenStoreMock, basicMock } = vi.hoisted(() => {
@@ -36,12 +36,14 @@ const { rootAxiosMock, accessTokenStoreMock, basicMock } = vi.hoisted(() => {
       clear: vi.fn(() => {
         token = null;
       }),
+      setRefreshTokens: vi.fn(),
+      logout: vi.fn(),
     },
     basicMock: { setAuthToken: vi.fn() },
   };
 });
 
-vi.mock('@/configs/rootAxios', () => ({
+vi.mock('@/configs/rootAxiosBody', () => ({
   __esModule: true,
   default: rootAxiosMock,
   accessTokenStore: accessTokenStoreMock,
@@ -67,7 +69,7 @@ describe('useAuthStore — validation du formulaire', () => {
     const store = useAuthStore();
 
     expect(store.validateForm()).toBe(false);
-    expect(store.errors.email).toBe("L'adresse email est requise");
+    expect(store.errors.email).toBe("L'email ou le téléphone est requis");
     expect(store.errors.password).toBe('Le mot de passe est requis');
   });
 
@@ -78,7 +80,7 @@ describe('useAuthStore — validation du formulaire', () => {
     store.formData.password = 'secret';
 
     expect(store.validateForm()).toBe(false);
-    expect(store.errors.email).toBe('Adresse email invalide');
+    expect(store.errors.email).toBe('Email ou numéro de téléphone invalide');
     expect(store.errors.password).toBe('');
   });
 
@@ -147,15 +149,15 @@ describe('useAuthStore — connexion', () => {
 // Déconnexion
 // ────────────────────────────────────────────────────────────
 describe('useAuthStore — déconnexion', () => {
-  it('appelle POST /api/logout, puis vide l’état local', async () => {
+  it('ferme la session côté serveur, puis vide l’état local', async () => {
     const { useAuthStore } = await import('@/stores/modules/authStore');
     const store = useAuthStore();
     accessTokenStoreMock.setTokens('jwt-123');
-    rootAxiosMock.post.mockResolvedValue({});
+    accessTokenStoreMock.logout.mockResolvedValue(undefined);
 
     await store.logout();
 
-    expect(rootAxiosMock.post).toHaveBeenCalledWith('/api/logout');
+    expect(accessTokenStoreMock.logout).toHaveBeenCalledOnce();
     expect(accessTokenStoreMock.clear).toHaveBeenCalled();
     expect(store.isAuthenticated).toBe(false);
     expect(store.currentUser).toBeNull();
@@ -165,7 +167,7 @@ describe('useAuthStore — déconnexion', () => {
     const { useAuthStore } = await import('@/stores/modules/authStore');
     const store = useAuthStore();
     accessTokenStoreMock.setTokens('jwt-123');
-    rootAxiosMock.post.mockRejectedValue({ error: { status: 500 } });
+    accessTokenStoreMock.logout.mockRejectedValue({ error: { status: 500 } });
 
     await store.logout();
 

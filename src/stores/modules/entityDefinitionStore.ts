@@ -5,6 +5,7 @@ import rootAxios from '@/configs/rootAxiosBody';
 import { useSettingsStore } from '@/stores/modules/settingsStore';
 import type { HbkMenuItem } from '@/configs/routes';
 import type { EntitiesDefinitionInterface, EntityDefinitionInterface, BaseEntityConfigInterface, columnsInterface } from '@/types';
+import type { ApiError } from 'basic_axios/src/ts/interfaces/api';
 
 export const useEntityDefinitionStore = defineStore('entityDefinition', () => {
   // Récupérer l'instance du settings store
@@ -31,17 +32,27 @@ export const useEntityDefinitionStore = defineStore('entityDefinition', () => {
         return;
       }
       dynamicsMenuItems.value = [];
+      type AvailableMenuAction = 'create' | 'edit' | 'delete' | 'view';
+
+      type AvailableMenuItem = {
+        entity: string;
+        label: string;
+        icon?: string | null;
+        display: boolean;
+        badge?: string | number | null;
+        actions?: AvailableMenuAction[];
+      };
       rootAxios
-        .get(baseMenuUrl + `/available`)
-        .then((response: any) => {
-          response.data.forEach((item: any) => {
+        .get<AvailableMenuItem[]>(baseMenuUrl + `/available`)
+        .then((response) => {
+          response.data.forEach((item) => {
             if (item.display) {
               const menuItem: HbkMenuItem = {
                 key: item.entity,
                 entity: item.entity,
                 route: '/entity-collection/' + item.entity,
                 label: item.label,
-                icon: item.icon,
+                icon: item.icon ?? undefined,
                 badge: item.badge ?? undefined,
                 requiresAuth: true,
                 // Le template doit etre vide afin de permettre le rendu des template enfants.
@@ -136,7 +147,7 @@ export const useEntityDefinitionStore = defineStore('entityDefinition', () => {
           // }
           resolve();
         })
-        .catch((error: any) => {
+        .catch((error: ApiError) => {
           initializeAllRoutes.value = false;
           reject(error);
         });
@@ -153,14 +164,14 @@ export const useEntityDefinitionStore = defineStore('entityDefinition', () => {
         return;
       }
       rootAxios
-        .get(baseMenuUrl + `/definition/${entityName}`)
-        .then(async (response: any) => {
+        .get<EntityDefinitionInterface>(baseMenuUrl + `/definition/${entityName}`)
+        .then(async (response) => {
           /**
            * On surcharge les valeurs column.display et column.label avec les valeurs de la surcharge.
            */
           const BaseEntityConfig = await getConfig(entityName);
           if (BaseEntityConfig) {
-            const columnsOverride = BaseEntityConfig.configValue as columnsInterface[];
+            const columnsOverride = BaseEntityConfig.configValue as columnsInterface;
             for (const i in columnsOverride) {
               if (response.data.columns[i] && columnsOverride[i]) {
                 response.data.columns[i].display = columnsOverride[i].display;
@@ -175,7 +186,7 @@ export const useEntityDefinitionStore = defineStore('entityDefinition', () => {
           };
           resolve(entitiesDefintion.value[entityName]);
         })
-        .catch((error: any) => {
+        .catch((error: ApiError) => {
           reject(error);
         });
     });

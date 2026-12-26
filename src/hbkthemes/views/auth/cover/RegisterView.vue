@@ -53,7 +53,7 @@ function handleExploreDemo() {
 }
 
 const switchToLogin = () => {
-  router.push('/login');
+  router.push('/app/login');
 };
 </script>
 

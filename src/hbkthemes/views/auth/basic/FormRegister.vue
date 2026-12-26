@@ -37,7 +37,7 @@
         <div class="mt-8">
           <p class="text-gray-500">
             Vous avez déjà un compte ?
-            <router-link to="/login" class="text-primary-600 font-semibold hover:underline">Se connecter</router-link>
+            <router-link to="/app/login" class="text-primary-600 font-semibold hover:underline">Se connecter</router-link>
           </p>
         </div>
       </div>
