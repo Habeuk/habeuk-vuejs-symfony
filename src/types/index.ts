@@ -192,21 +192,17 @@ export interface ValidationRuleInterface {
   maxMessage?: string;
   pattern?: string;
 }
+
 /**
- * interface pour les etapes Invoice et quote.
+ * Élément renvoyé par /api/crud/search/{entity}.
+ *
+ * Le backend ne renvoie que :
+ *   - `id` (toujours)
+ *   - les champs listés dans `display_fields` (dynamique)
+ *
+ * On ne peut donc PAS le typer comme BaseEntityView.
  */
-export type StatusColor = 'secondary' | 'info' | 'warning' | 'success' | 'danger' | 'primary';
-export type InvoiceStatusValue = 'draft' | 'sent' | 'partially_paid' | 'paid' | 'refunded' | 'partially_refunded' | 'overdue' | 'cancelled';
-export type QuoteStatusValue = 'draft' | 'sent' | 'accepted' | 'converted' | 'refused' | 'expired' | 'cancelled';
-export interface StatusStep<T> {
-  value: T;
-  label: string;
-  color: StatusColor;
-  order: number;
-  icon: string;
-}
-export type InvoiceStatusStepInterface = StatusStep<InvoiceStatusValue>;
-export type QuoteStatusStepInterface = StatusStep<QuoteStatusValue>;
-/**
- * interface pour les etapes Invoice et Quote.
- */
+export type SearchResultItem = {
+  id: number;
+  [fieldname: string]: unknown;
+};

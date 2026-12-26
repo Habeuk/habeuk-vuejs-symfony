@@ -1,11 +1,17 @@
 // src/configs/rootAxiosBody.ts
 import basicRequestToken, { setAuthToken, installAuthRefresh } from 'basic_axios/src/ts/basic';
+import type { userEntity } from '@/types';
 
 // ============================================================
 // 1. Événement "session expirée"
 // ============================================================
 
 type SessionExpiredHandler = () => void;
+type RefreshResponse = {
+  token: string;
+  refresh_token?: string;
+  user?: userEntity;
+};
 
 let sessionExpiredHandler: SessionExpiredHandler | null = null;
 let sessionExpiredNotified = false;
@@ -72,19 +78,27 @@ export const accessTokenStore = {
   },
 
   setRefreshTokens(refreshToken: string | null) {
-    if (refreshToken !== undefined) refreshTokenStore.set(refreshToken);
-    refreshTokenStore.set(refreshToken);
+    if (!refreshToken || refreshToken === null) {
+      refreshTokenStore.clear();
+    } else {
+      refreshTokenStore.set(refreshToken);
+    }
   },
-
+  async logout() {
+    const refresh_token = refreshTokenStore.get();
+    if (refresh_token) {
+      await requestAxios.postBare<RefreshResponse>('/api/logout', { refresh_token });
+    }
+  },
   /**
    * Efface tout : access en mémoire + refresh en localStorage.
    * Appelé en cas d'échec définitif de refresh (400/401/403).
    */
   clear() {
+    console.log('clear : clear STRAGE');
     accessToken = null;
     setAuthToken(null);
     refreshTokenStore.clear();
-    // @todo Appeler POST /api/logout pour révoquer côté serveur si besoin
   },
 };
 
@@ -98,8 +112,8 @@ const requestAxios = {
   ...basicRequestToken,
   languageId: languageId,
   debug: import.meta.env.DEV,
-  TestDomain: 'http://pay-habeuk.localhost',
-  baseUrl: 'https://pay.habeuk.com',
+  TestDomain: 'http://habeuk-agro.localhost',
+  baseUrl: 'https://habeuk-agro.com',
 };
 
 // ============================================================
@@ -118,7 +132,7 @@ const doRefresh = async (): Promise<string> => {
     throw { error: { status: 401 } };
   }
 
-  const { data } = await requestAxios.postBare('/api/token/refresh', { refresh_token });
+  const { data } = await requestAxios.postBare<RefreshResponse>('/api/token/refresh', { refresh_token });
 
   const newAccess: string | undefined = data?.token;
   if (!newAccess) throw new Error('No access token received from refresh');

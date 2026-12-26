@@ -1,7 +1,8 @@
 import { defineStore } from 'pinia';
 import { ref, reactive } from 'vue';
 import rootAxios from '@/configs/rootAxiosBody';
-import type { EntityConfigAll, EntityFormFieldInterface, BaseEntityView, BaseEntity } from '@/types';
+import type { EntityConfigAll, EntityFormFieldInterface, BaseEntityView, BaseEntity, SearchResultItem } from '@/types';
+import type { ApiError } from 'basic_axios/src/ts/interfaces/api';
 import { useFormDataStore } from '@/stores/modules/formDataStore';
 
 export const useEntityStore = defineStore('entity', () => {
@@ -30,7 +31,7 @@ export const useEntityStore = defineStore('entity', () => {
     const df = getSchema(entityName, action).schema.fields;
     return df;
   };
-  const getEntityDefaultFormData = (entityName: string, action: string): Record<string, any> => {
+  const getEntityDefaultFormData = (entityName: string, action: string): Record<string, unknown> => {
     const df = getSchema(entityName, action).formData;
     return df;
   };
@@ -38,12 +39,12 @@ export const useEntityStore = defineStore('entity', () => {
   const loadEntity = (id: string | number, entityName: string): Promise<BaseEntityView> => {
     return new Promise<BaseEntityView>((resolve, reject) => {
       rootAxios
-        .get(baseUrl + `/entity/load-edit/${entityName}/${id}`)
+        .get<BaseEntityView>(baseUrl + `/entity/load-edit/${entityName}/${id}`)
         .then((response) => {
           setEntity(response.data);
           resolve(response.data);
         })
-        .catch((error) => {
+        .catch((error: ApiError) => {
           reject(error);
         });
     });
@@ -52,24 +53,24 @@ export const useEntityStore = defineStore('entity', () => {
   const duplicateEntity = (id: string | number, entityName: string): Promise<BaseEntityView> => {
     return new Promise<BaseEntityView>((resolve, reject) => {
       rootAxios
-        .post(baseUrl + `/entity/duplicate/${entityName}/${id}`)
+        .post<BaseEntityView>(baseUrl + `/entity/duplicate/${entityName}/${id}`)
         .then((response) => {
           resolve(response.data);
         })
-        .catch((error) => {
+        .catch((error: ApiError) => {
           reject(error);
         });
     });
   };
 
   const save = (entityName: string) => {
-    let url = '';
+    let url: string;
     if (entityName !== 'UserAnonymousUser') {
       url = baseUrl + `/entity/save/${entityName}`;
     } else {
       url = '/api/user/register';
     }
-    return rootAxios.post(url, entity.value);
+    return rootAxios.post<BaseEntityView>(url, entity.value);
   };
 
   const deleteEntity = (id: string | number, entityName: string) => {
@@ -86,15 +87,15 @@ export const useEntityStore = defineStore('entity', () => {
         resolve();
         return;
       }
-      let url = '';
+      let url: string;
       if (entity === 'UserAnonymousUser') {
         url = '/api/form-fields/UserAnonymousUser/create';
       } else {
         url = `/api/form/fields/${entity}/${action}`;
       }
       rootAxios
-        .get(url)
-        .then((response: any) => {
+        .get<EntityConfigAll>(url)
+        .then((response) => {
           // const fields = [];
           // const validEntityVar = entity.charAt(0).toLowerCase() + entity.slice(1);
           // for (const i in response.data.schema.fields) {
@@ -108,7 +109,7 @@ export const useEntityStore = defineStore('entity', () => {
           setSchema(entity, action, response.data);
           resolve();
         })
-        .catch((error: any) => {
+        .catch((error: ApiError) => {
           reject(error);
         });
     });
@@ -139,19 +140,25 @@ export const useEntityStore = defineStore('entity', () => {
     }
   };
 
-  const search = (url: string): Promise<Array<any>> => {
+  const search = (url: string): Promise<SearchResultItem[]> => {
     return new Promise((resolve, reject) => {
       rootAxios
-        .get(url)
+        .get<SearchResultItem[]>(url)
         .then((response) => {
           resolve(response.data);
         })
-        .catch((error) => {
+        .catch((error: ApiError) => {
           reject(error);
         });
     });
   };
-  const buildOptions = (items: any[], field: EntityFormFieldInterface): any[] => {
+
+  type SelectOption = {
+    label: string;
+    value: number;
+  };
+
+  const buildOptions = (items: SearchResultItem[], field: EntityFormFieldInterface): SelectOption[] => {
     const displayFields = field.reference?.display_fields;
     const separator = field.reference?.separator ?? ' ';
     const options = items.map((item) => {
@@ -197,7 +204,7 @@ export const useEntityStore = defineStore('entity', () => {
       throw new Error("Le nom de l'entité est requis");
     }
 
-    const formData = reactive<Record<string, any> | BaseEntityView>({});
+    const formData = reactive<Record<string, unknown> | BaseEntityView>({});
     const entityFormFields = ref<EntityFormFieldInterface[]>([]);
 
     // 1.  Charger les configurations de l'entité

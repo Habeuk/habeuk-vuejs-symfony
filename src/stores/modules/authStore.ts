@@ -1,11 +1,13 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-// import rootAxios, { accessTokenStore } from '@/configs/rootAxios';
+// import rootAxios, { accessTokenStore } from  '@/configs/rootAxiosBody';
 import rootAxios, { accessTokenStore } from '@/configs/rootAxiosBody';
+import type { ApiError } from 'basic_axios/src/ts/interfaces/api';
 import type { userEntity } from '@/types';
 
 export const useAuthStore = defineStore('auth', () => {
   // ─── État ────────────────────────────────────────────────
+
   const formData = ref({
     email: '',
     password: '',
@@ -17,8 +19,14 @@ export const useAuthStore = defineStore('auth', () => {
   });
   const currentUser = ref<userEntity | null>(null);
 
+  // ─── AJOUT 1 : compteur réactif ──────────────────────────
+  const tokenVersion = ref(0);
+
   // ─── État dérivé : connecté si un access token est en mémoire ───
-  const isAuthenticated = computed(() => accessTokenStore.getAccessToken() !== null);
+  const isAuthenticated = computed(() => {
+    void tokenVersion.value; // ← AJOUT 2 : dépendance explicite
+    return accessTokenStore.getAccessToken() !== null;
+  });
 
   // ─── Formulaire ──────────────────────────────────────────
   const clearForm = () => {
@@ -61,18 +69,20 @@ export const useAuthStore = defineStore('auth', () => {
   // ─── Login ───────────────────────────────────────────────
   const handleLogin = (): Promise<userEntity> => {
     return new Promise((resolve, reject) => {
+      type LoginResponse = { token: string; refresh_token?: string; user: userEntity };
       rootAxios
-        .post('/api/login_check', { ...formData.value, email: normalizeIdentifier(formData.value.email) })
+        .post<LoginResponse>('/api/login_check', { ...formData.value, email: normalizeIdentifier(formData.value.email) })
         .then((response) => {
           // Le backend pose le cookie refresh_token ET renvoie { token, user }
           accessTokenStore.setTokens(response.data.token);
           if (response.data.refresh_token) {
             accessTokenStore.setRefreshTokens(response.data.refresh_token);
           }
-          currentUser.value = response.data.user as userEntity;
+          currentUser.value = response.data.user;
+          tokenVersion.value++;
           resolve(currentUser.value);
         })
-        .catch((error) => {
+        .catch((error: ApiError) => {
           reset();
           reject(error);
         });
@@ -88,7 +98,8 @@ export const useAuthStore = defineStore('auth', () => {
    */
   const logout = async () => {
     try {
-      await rootAxios.post('/api/me/logout');
+      await accessTokenStore.logout();
+      accessTokenStore.clear();
     } catch {
       // ignore : l'important est de nettoyer côté client
     } finally {
@@ -99,14 +110,18 @@ export const useAuthStore = defineStore('auth', () => {
 
   // ─── Reset (appelé par onSessionExpired et handleLogin en cas d'échec) ───
   const reset = () => {
+    console.log('reset : reset by authStore.ts');
     accessTokenStore.clear();
     currentUser.value = null;
+    tokenVersion.value++;
   };
 
   // ─── Hydratation au démarrage (initSession) ──────────────
   const setUser = (user: userEntity) => {
     currentUser.value = user;
   };
+
+  ////////////////////////////////
 
   return {
     formData,
