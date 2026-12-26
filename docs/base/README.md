@@ -16,6 +16,7 @@ Elle est destinée à être copiée telle quelle dans chaque nouveau projet dér
 | [Contrat d'API](05-api-contract.md) | Endpoints Symfony, formats, violations. |
 | [Tests](06-testing.md) | Structure, patterns, couverture, recettes. |
 | [Écarts connus](07-known-quirks.md) | Bugs et dettes, avec priorité. |
+| [Déploiement](08-deploiement.md) | Publication en production par tag git (`scripts/`, repris de facturation-photographes). |
 
 ## Règles de lecture
 

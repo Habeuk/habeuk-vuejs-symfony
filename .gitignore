@@ -9,7 +9,7 @@ lerna-debug.log*
 
 node_modules
 .DS_Store
-dist
+# dist/ est versionné : un tag publie le front construit (docs/base/08-deploiement.md).
 dist-ssr
 coverage
 *.local

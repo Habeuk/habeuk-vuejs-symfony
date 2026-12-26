@@ -21,6 +21,7 @@ Toute la documentation de base est dans [`docs/base/`](docs/base/).
 | [Contrat d'API](docs/base/05-api-contract.md) | Endpoints Symfony consommés, formats d'échange, violations |
 | [Tests](docs/base/06-testing.md) | Vitest + Testing Library, structure, patterns, couverture |
 | [Écarts connus](docs/base/07-known-quirks.md) | Bugs et dettes identifiés, avec leur statut |
+| [Déploiement](docs/base/08-deploiement.md) | Publication en production par tag git (`scripts/`, repris de facturation-photographes) |
 
 ## Stack
 
